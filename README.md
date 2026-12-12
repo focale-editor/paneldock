@@ -4,31 +4,35 @@
 
 # PanelDock
 
-PanelDock arranges resizable tab groups beside a Flutter editor. Drag a tab over the main area to create a floating palette in the same window. All content stays in a single Flutter view. Native windows and cross-window transfers are outside the scope of the package.
+PanelDock arranges panels the way creative applications do: tabbed groups docked beside the document, which users can reorder, resize or drag out into floating palettes.
+
+Everything stays in a single Flutter view, so no native window or multi-view plugin is needed. Moving panels between native windows is outside its scope. The layout is an immutable value that you store and restore yourself, independently of the widgets.
 
 ![Layers, notes and palette panels docked beside a document.](screenshots/example.png)
 
 ## Supported features
 
-- Two docked groups with adjustable width and vertical split.
-- Reorderable tabs and movable, resizable floating groups with stacking order.
-- State retention while open, keyboard-accessible tab menus and focusable dividers.
-- Versioned JSON snapshots independent of widgets, localized labels and storage.
+- Two docked groups with an adjustable width and split.
+- Reorderable tabs, and floating palettes that can be moved, resized and stacked.
+- Panels that keep their state while moving between groups, with keyboard-accessible tab menus and dividers.
+- Versioned JSON snapshots, validated when restored and independent of widgets, labels and storage.
 
-## Getting started
+## Installation
+
+Add PanelDock to a Flutter project, together with `material_ui`, which provides the widgets used below:
 
 ```sh
 flutter pub add paneldock material_ui
 ```
 
+## Usage
+
+Keep the layout in a `State` object, describe each panel by its ID, and pass the updated layout back from `onChanged`:
+
 ```dart
-import 'package:paneldock/paneldock.dart';
 import 'package:material_ui/material_ui.dart';
-```
+import 'package:paneldock/paneldock.dart';
 
-In a stateful widget, place the following members in the `State` class. The example uses a `MaterialApp` and a `Scaffold`.
-
-```dart
 DockLayout layout = DockLayout(top: ['layers'], bottom: ['notes']);
 
 @override
@@ -43,11 +47,16 @@ Widget build(BuildContext context) => DockWorkspace(
 );
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+Give `DockWorkspace` a bounded size and keep panel IDs stable across versions of your application. Save `layout.toJson()` after `onChangeEnd` to restore the workspace on the next launch.
 
-## Example
+## More documentation
 
-Run the [example](example/lib/main.dart) from a local checkout.
+- [Usage guide](docs/usage.md): ownership, persistence, keyboard navigation and adapting an existing workspace model.
+- [API reference](https://pub.dev/documentation/paneldock/latest/)
+
+## Example and development
+
+The [example](example/lib/main.dart) docks layers, notes and palette panels beside a document, and can save and restore the layout. Run it from a local checkout:
 
 ```sh
 cd example
