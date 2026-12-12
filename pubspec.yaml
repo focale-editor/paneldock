@@ -1,0 +1,40 @@
+name: paneldock
+description: Dock, reorder, float and resize tabbed panels within a Flutter window and restore saved workspace layouts.
+version: 0.1.0
+homepage: https://github.com/focale-editor/paneldock
+repository: https://github.com/focale-editor/paneldock
+
+topics:
+  - desktop
+  - docking
+  - tabs
+  - workspace
+  - widgets
+
+screenshots:
+  - description: 'PanelDock package illustration. A floating panel over a split workspace.'
+    path: screenshots/overview.png
+  - description: 'Layers, notes and palette panels docked beside a document.'
+    path: screenshots/example.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 PanelDock changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
